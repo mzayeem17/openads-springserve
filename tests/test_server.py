@@ -18,18 +18,19 @@ EXPECTED = {
     "adops": {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign",
         "pause_or_resume", "ss_get_demand_tag", "ss_update_demand_priorities",
-        "ss_supply_demand_map",
+        "ss_supply_demand_map", "reconcile_delivery", "reconcile_billing",
     },
     "yield": {
         "list_accounts", "inventory_tree", "targeting_lookup", "run_report", "revenue_summary",
         "change_history", "diagnose_revenue_drop", "revenue_bridge", "detect_anomalies",
-        "ss_report", "ss_demand_scorecard", "ss_pod_performance",
+        "ss_report", "ss_demand_scorecard", "ss_pod_performance", "reconcile_delivery",
+        "reconcile_billing",
     },
     "troubleshoot": {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign", "run_report",
         "revenue_summary", "change_history", "diagnose_revenue_drop", "revenue_bridge",
         "detect_anomalies", "ss_get_demand_tag", "ss_report", "ss_supply_demand_map",
-        "ss_demand_scorecard", "ss_pod_performance", "ss_vast_errors",
+        "ss_demand_scorecard", "ss_pod_performance", "ss_vast_errors", "reconcile_delivery",
     },
 }  # fmt: skip
 
@@ -51,6 +52,9 @@ async def test_springserve_questions_over_mcp(rt: Runtime) -> None:
         init = client.initialize_result if hasattr(client, "initialize_result") else None
         drop = await client.call_tool("diagnose_revenue_drop", {"day": "yesterday"})
         pods = await client.call_tool("ss_pod_performance", {"start_date": "last_7_days"})
+        rec = await client.call_tool("reconcile_delivery", {"report": "demo:ssp_partner_report"})
+        assert not rec.is_error
+        assert "dt-8002" in {i["id"] for i in rec.structured_content["items"]}
         tools = {t.name: t for t in (await client.list_tools()).tools}
     assert init is None or "springserve" in str(init).lower()
     assert not drop.is_error and drop.structured_content["started_on"] == "2026-12-02"

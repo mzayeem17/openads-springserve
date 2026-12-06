@@ -62,6 +62,8 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 | `pause_or_resume` | adops | **Write, guarded.** Pause or resume a demand tag |
 | `diagnose_revenue_drop` | yield, troubleshoot | Verdict, revenue bridge, where and when the drop started, the change that lines up, outside causes, Slack-ready summary |
 | `revenue_bridge`, `detect_anomalies`, `revenue_summary`, `run_report`, `change_history` | yield, troubleshoot | Shared OpenAds analysis tools |
+| `reconcile_delivery` | adops, yield, troubleshoot | Partner report (try `demo:ssp_partner_report` or `demo:verification_report`) (DSP, SSP, CM360, IAS, DV CSV) vs the ad server: matches items by ID or fuzzy name, gap per item, day, device and country, likely causes (time zone, served vs rendered, IVT, viewability, sudden change, geo, pricing), escalation note |
+| `reconcile_billing` | adops, yield | Monthly billing view: what each partner should pay under the agreed terms, and the clawback risk |
 | `list_accounts`, `inventory_tree`, `targeting_lookup`, `find_campaign` | all | Accounts, supply tags, pods, routers, demand |
 
 Profiles: `all` (default), `adops`, `yield`, `troubleshoot`, for example `uv run openads-springserve serve --profile yield`.

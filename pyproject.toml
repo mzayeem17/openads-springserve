@@ -23,7 +23,7 @@ dependencies = [
 openads-springserve = "openads_springserve.cli:app"
 
 [tool.uv.sources]
-openads-core = { git = "https://github.com/mzayeem17/openads-core", rev = "a9b3cf110bea4806f072f165e8c79d49c746fe6d" }
+openads-core = { git = "https://github.com/mzayeem17/openads-core", rev = "0b96288c83c7436241de3152ab84ab8e5c197bd7" }
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
