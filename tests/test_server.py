@@ -18,19 +18,21 @@ EXPECTED = {
     "adops": {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign",
         "pause_or_resume", "ss_get_demand_tag", "ss_update_demand_priorities",
-        "ss_supply_demand_map", "reconcile_delivery", "reconcile_billing",
+        "ss_supply_demand_map", "reconcile_delivery", "reconcile_billing", "morning_summary",
     },
     "yield": {
         "list_accounts", "inventory_tree", "targeting_lookup", "run_report", "revenue_summary",
         "change_history", "diagnose_revenue_drop", "revenue_bridge", "detect_anomalies",
         "ss_report", "ss_demand_scorecard", "ss_pod_performance", "reconcile_delivery",
-        "reconcile_billing",
+        "reconcile_billing", "morning_summary", "weekly_partner_review", "publisher_scorecard",
+        "run_alerts", "refresh_impact",
     },
     "troubleshoot": {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign", "run_report",
         "revenue_summary", "change_history", "diagnose_revenue_drop", "revenue_bridge",
         "detect_anomalies", "ss_get_demand_tag", "ss_report", "ss_supply_demand_map",
         "ss_demand_scorecard", "ss_pod_performance", "ss_vast_errors", "reconcile_delivery",
+        "morning_summary", "run_alerts",
     },
 }  # fmt: skip
 
@@ -55,6 +57,9 @@ async def test_springserve_questions_over_mcp(rt: Runtime) -> None:
         rec = await client.call_tool("reconcile_delivery", {"report": "demo:ssp_partner_report"})
         assert not rec.is_error
         assert "dt-8002" in {i["id"] for i in rec.structured_content["items"]}
+        alerts = await client.call_tool("run_alerts", {})
+        assert not alerts.is_error
+        assert "Fabrikam CTV" in alerts.structured_content["message"]
         tools = {t.name: t for t in (await client.list_tools()).tools}
     assert init is None or "springserve" in str(init).lower()
     assert not drop.is_error and drop.structured_content["started_on"] == "2026-12-02"
