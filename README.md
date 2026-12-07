@@ -100,7 +100,10 @@ Check your setup with `uv run pytest -m live`.
 
 ## Safety
 
-- **Read-only by default.** Write tools only preview unless `OPENADS_ENABLE_WRITES=1`.
+- **Read-only by default.** Write tools are not offered at all unless `OPENADS_ENABLE_WRITES=1`.
+- **HTTPS only.** `SPRINGSERVE_BASE_URL` must start with `https://`, so the password never travels in the clear.
+- **Guarded file reads.** MCP tools only read `.csv`, `.tsv` and `.txt` inputs, never hidden files. Set `OPENADS_FILES_DIR` to confine reads to one folder.
+- **HTTP transport needs a token** when bound beyond localhost (`OPENADS_HTTP_TOKEN`, 24+ characters).
 - **Dry run first.** A write returns a diff and a `confirm_token`. Applying needs a second call with that token, which is tied to that exact change, expires in 10 minutes and works once.
 - **Audit log.** Every applied write is appended to `~/.openads/audit.jsonl`.
 - **No telemetry.**
