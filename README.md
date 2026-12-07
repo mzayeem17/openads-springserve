@@ -2,9 +2,9 @@
 
 **An MCP server that answers SpringServe ad-ops questions for web video and CTV, leading with a verdict and showing the evidence behind it.**
 
-*OpenAds by Zayeem.* Part of OpenAds: see also **OpenAds GAM**. Both are built on **OpenAds core**.
+*OpenAds by Zayeem.* Part of OpenAds: see also [OpenAds GAM](https://github.com/mzayeem17/openads-gam). Both are built on [OpenAds core](https://github.com/mzayeem17/openads-core).
 
-> Status: early development (v0.1 in progress). Demo mode works with no credentials. The live connector is read-only and tested against a mock of the SpringServe API.
+> Status: v0.1.0. Demo mode works with no credentials. The live connector is read-only and tested against a mock of the SpringServe API.
 
 Ask Claude "which demand partners are hurting fill?", "how are my CTV pods filling?" or "why are Fabrikam's VAST errors up?" OpenAds SpringServe pulls the right SpringServe report, compares it with a sensible baseline, checks the changelog, and tells you what happened. It stays inside SpringServe's API limits for you.
 
@@ -13,7 +13,7 @@ Ask Claude "which demand partners are hurting fill?", "how are my CTV pods filli
 Needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone <this repo> openads-springserve
+git clone https://github.com/mzayeem17/openads-springserve.git
 cd openads-springserve
 uv sync
 uv run openads-springserve call ss_demand_scorecard '{"level": "demand_tag"}'
