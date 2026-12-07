@@ -107,6 +107,10 @@ class SpringServeConnector(Connector):
             raise ConnectorError("SpringServe needs SPRINGSERVE_EMAIL and SPRINGSERVE_PASSWORD")
         self._email, self._password = email, password
         self.base_url = base_url.rstrip("/")
+        if not self.base_url.lower().startswith("https://"):
+            raise ConnectorError(
+                "SPRINGSERVE_BASE_URL must be https://, so the password is not sent in the clear"
+            )
         self.account_id = email.split("@")[-1]  # replaced by the real id after login if known
         self.account_name = account_name
         self.timezone = timezone
