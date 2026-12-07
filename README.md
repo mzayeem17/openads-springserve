@@ -1,12 +1,50 @@
 # OpenAds SpringServe
 
-**An MCP server that answers SpringServe ad-ops questions for web video and CTV, leading with a verdict and showing the evidence behind it.**
+[![CI](https://github.com/mzayeem17/openads-springserve/actions/workflows/ci.yml/badge.svg)](https://github.com/mzayeem17/openads-springserve/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![MCP server](https://img.shields.io/badge/MCP-server-teal.svg)
 
-*OpenAds by Zayeem.* Part of OpenAds: see also [OpenAds GAM](https://github.com/mzayeem17/openads-gam). Both are built on [OpenAds core](https://github.com/mzayeem17/openads-core).
+**Ask Claude which demand partners are hurting fill, how your CTV pods are filling, or why VAST errors are up. An open-source MCP server and CLI for SpringServe ad ops across web video and connected TV.**
 
-> Status: v0.1.0. Demo mode works with no credentials. The live connector is read-only and tested against a mock of the SpringServe API.
+![OpenAds SpringServe](docs/social-preview.png)
 
-Ask Claude "which demand partners are hurting fill?", "how are my CTV pods filling?" or "why are Fabrikam's VAST errors up?" OpenAds SpringServe pulls the right SpringServe report, compares it with a sensible baseline, checks the changelog, and tells you what happened. It stays inside SpringServe's API limits for you.
+Part of **OpenAds by Zayeem**, open-source tools for ad ops, yield and ad troubleshooting: [OpenAds GAM](https://github.com/mzayeem17/openads-gam) · [OpenAds SpringServe](https://github.com/mzayeem17/openads-springserve) · [OpenAds Buy Side](https://github.com/mzayeem17/openads-buyside) · [vast-inspector](https://github.com/mzayeem17/vast-inspector) · [adstxt-manager](https://github.com/mzayeem17/adstxt-manager) · [schain-validator](https://github.com/mzayeem17/schain-validator) · [ad-debugger-extension](https://github.com/mzayeem17/ad-debugger-extension) · [inapp-ad-debugger](https://github.com/mzayeem17/inapp-ad-debugger) · [creative-safety-scanner](https://github.com/mzayeem17/creative-safety-scanner)
+
+> v0.1.2 · Demo mode needs no credentials · The live connector is read-only and stays inside SpringServe's API limits
+
+## Why this exists
+
+Video and CTV problems are slow to diagnose. A supply tag stops filling, a partner starts timing out, pod fill slips, and the answer is spread across several reports, the waterfall settings and the change log. The reporting API also has tight limits, so pulling the numbers yourself means waiting, caching and stitching.
+
+OpenAds SpringServe does that work. You ask the question in plain words; it pulls the right report, compares it with a sensible baseline, checks the change log, and tells you what happened, with a verdict first and the evidence behind it.
+
+## What it does for you
+
+| Your question | What you get |
+| --- | --- |
+| "Which demand partners are hurting fill?" | Bid, win, timeout, error and fill rates per partner or demand tag, the outliers against the account median, and the revenue at risk |
+| "How are my CTV pods filling?" | Pod-time fill, slot fill and returned rate per supply tag and router |
+| "Why are VAST errors up?" | Error codes by demand tag, with the meaning, the usual cause and the fix |
+| "Why is this tag not delivering?" | Pacing against the goal and ranked causes, each with the impressions at stake per day and what to change |
+| "Is this tag ready to launch?" | Launch QA: HTTPS, macros, timeout, dates, rate against the supply floors, naming, and a diff against the insertion order |
+| "Are my floors right?" | Floors against what demand actually pays, plus break-even fill and a simulated revenue range for a new floor |
+| "Why did revenue drop?" | A verdict, the split into requests, fill and eCPM, where and when it started, and the change that lines up |
+| "Anything I should know this morning?" | A morning summary and alerts you can send to Slack or email |
+
+Reordering a waterfall and pausing a tag are guarded writes: off by default, shown as a preview, and applied only with a confirm token.
+
+## Who it is for
+
+- **Video and CTV ad ops teams** running supply and demand tags in SpringServe.
+- **Yield analysts** managing waterfalls, floors and partner mix.
+- **Streaming publishers** who want a daily read on pods and partners without building reports.
+
+## How it works
+
+1. Install it and add it to Claude Desktop or Claude Code (below), or use the command line.
+2. Start in demo mode, a synthetic account with planted problems to find, or connect your own account with a read-only API user.
+3. Ask a question. Each answer leads with a verdict, shows the evidence, and says what it assumed.
 
 ## 60-second quick start (demo mode, no credentials)
 
@@ -144,6 +182,10 @@ uv run mypy src
 - `ss_delivery_doctor` and `ss_floor_audit` read reports, so they see what happened, not why a buyer did not bid. The causes are ranked by evidence in the numbers and are a starting point for the conversation with the partner.
 - `floor_simulate` estimates a price curve from eCPM per demand source unless you give it a bid-range report. Treat the result as a range and confirm with a small test (`floor_test_review`).
 - Set `OPENADS_SPRINGSERVE_NAMING_PATTERN` (a regular expression) to check tag names in `ss_qa_tags`; without it the naming check is skipped.
+
+## Feedback
+
+If a report looks wrong or a question you ask every day is missing, please [open an issue](https://github.com/mzayeem17/openads-springserve/issues). A star helps other ad ops teams find the project.
 
 ## License
 
