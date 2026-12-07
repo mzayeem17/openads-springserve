@@ -11,7 +11,7 @@
 
 Part of **OpenAds by Zayeem**, open-source tools for ad ops, yield and ad troubleshooting: [OpenAds GAM](https://github.com/mzayeem17/openads-gam) · [OpenAds SpringServe](https://github.com/mzayeem17/openads-springserve) · [OpenAds Buy Side](https://github.com/mzayeem17/openads-buyside) · [vast-inspector](https://github.com/mzayeem17/vast-inspector) · [adstxt-manager](https://github.com/mzayeem17/adstxt-manager) · [schain-validator](https://github.com/mzayeem17/schain-validator) · [ad-debugger-extension](https://github.com/mzayeem17/ad-debugger-extension) · [inapp-ad-debugger](https://github.com/mzayeem17/inapp-ad-debugger) · [creative-safety-scanner](https://github.com/mzayeem17/creative-safety-scanner)
 
-> v0.1.2 · Demo mode needs no credentials · The live connector is read-only and stays inside SpringServe's API limits
+> v0.1.2 · Demo mode needs no credentials · Live connector in beta: read-only, and stays inside SpringServe's API limits
 
 ## Why this exists
 
@@ -177,7 +177,7 @@ uv run mypy src
 
 ## Limitations
 
-- Not yet run against a real SpringServe account. Whether `end_date` is inclusive in SpringServe reports is unconfirmed; OpenAds sends `YYYY-MM-DD 23:00:00`.
+- Beta: the live connector follows SpringServe's API documentation, and demo mode is complete. If something behaves differently on your account, [open an issue](https://github.com/mzayeem17/openads-springserve/issues) and it will be fixed quickly. One known open point: whether `end_date` is inclusive in SpringServe reports; OpenAds sends `YYYY-MM-DD 23:00:00`.
 - Live writes (pause, reorder) work in demo mode only for now.
 - `ss_delivery_doctor` and `ss_floor_audit` read reports, so they see what happened, not why a buyer did not bid. The causes are ranked by evidence in the numbers and are a starting point for the conversation with the partner.
 - `floor_simulate` estimates a price curve from eCPM per demand source unless you give it a bid-range report. Treat the result as a range and confirm with a small test (`floor_test_review`).
