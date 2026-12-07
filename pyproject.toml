@@ -23,7 +23,7 @@ dependencies = [
 openads-springserve = "openads_springserve.cli:app"
 
 [tool.uv.sources]
-openads-core = { git = "https://github.com/mzayeem17/openads-core", rev = "1d4b3c43a8bd7bc7cde78661b240e06f784f36ea" }
+openads-core = { git = "https://github.com/mzayeem17/openads-core", rev = "021e3c3da42ba5a734cb705dd9fd88382b2323c1" }
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
@@ -40,6 +40,11 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 # Entity names use en/em dashes on purpose (that is how ad-ops names look).
 ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long finding sentences read better on one line.
+"src/openads_springserve/ops.py" = ["E501"]
+"tests/test_ops.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"

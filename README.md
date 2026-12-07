@@ -59,6 +59,10 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 | `ss_vast_errors` | troubleshoot | VAST error codes by demand tag, with meaning, usual cause and fix |
 | `ss_get_demand_tag` | adops, troubleshoot | Full demand tag settings |
 | `ss_update_demand_priorities` | adops | **Write, guarded.** Reorder a waterfall without dropping tags |
+| `ss_delivery_doctor` | adops, troubleshoot | Why a demand tag is under-delivering, or a supply tag is not filling: pacing against the goal, then ranked causes (paused, flight over, no supply, waterfall position, narrow supply, timeouts, VAST errors, rate under the floor, low bid rate), each with the impressions at stake per day and the fix |
+| `ss_qa_tags` | adops, troubleshoot | Launch QA for demand tags: HTTPS, cache-buster, app and device macros, timeout, dates, rate vs the supply floors, naming pattern, and a diff against an insertion order CSV (try `demo:sample_io`) |
+| `ss_floor_audit` | yield, troubleshoot | Supply tag floors against what demand actually pays: rate under the floor, floors above or far below the clearing price, missing and inconsistent floors |
+| `floor_breakeven`, `floor_landscape`, `floor_simulate`, `floor_test_review` | yield | Floor and Pricing Lab: break-even fill, where the money sits by price band, what a new floor would do (with a range), and whether a floor change paid off |
 | `pause_or_resume` | adops | **Write, guarded.** Pause or resume a demand tag |
 | `diagnose_revenue_drop` | yield, troubleshoot | Verdict, revenue bridge, where and when the drop started, the change that lines up, outside causes, Slack-ready summary |
 | `revenue_bridge`, `detect_anomalies`, `revenue_summary`, `run_report`, `change_history` | yield, troubleshoot | Shared OpenAds analysis tools |
@@ -108,6 +112,7 @@ uv run openads-springserve --version
 uv run openads-springserve tools [--profile yield]
 uv run openads-springserve call <tool> '<json args>'
 uv run openads-springserve serve [--profile adops] [--transport stdio|http] [--port 8765]
+uv run openads-springserve demo export ./demo-files      # writes sample_io.csv to try ss_qa_tags with
 ```
 
 ### Morning summary and alerts (cron)
@@ -133,6 +138,9 @@ uv run mypy src
 
 - Not yet run against a real SpringServe account. Whether `end_date` is inclusive in SpringServe reports is unconfirmed; OpenAds sends `YYYY-MM-DD 23:00:00`.
 - Live writes (pause, reorder) work in demo mode only for now.
+- `ss_delivery_doctor` and `ss_floor_audit` read reports, so they see what happened, not why a buyer did not bid. The causes are ranked by evidence in the numbers and are a starting point for the conversation with the partner.
+- `floor_simulate` estimates a price curve from eCPM per demand source unless you give it a bid-range report. Treat the result as a range and confirm with a small test (`floor_test_review`).
+- Set `OPENADS_SPRINGSERVE_NAMING_PATTERN` (a regular expression) to check tag names in `ss_qa_tags`; without it the naming check is skipped.
 
 ## License
 

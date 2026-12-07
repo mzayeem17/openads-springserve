@@ -19,20 +19,22 @@ EXPECTED = {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign",
         "pause_or_resume", "ss_get_demand_tag", "ss_update_demand_priorities",
         "ss_supply_demand_map", "reconcile_delivery", "reconcile_billing", "morning_summary",
+        "ss_delivery_doctor", "ss_qa_tags",
     },
     "yield": {
         "list_accounts", "inventory_tree", "targeting_lookup", "run_report", "revenue_summary",
         "change_history", "diagnose_revenue_drop", "revenue_bridge", "detect_anomalies",
         "ss_report", "ss_demand_scorecard", "ss_pod_performance", "reconcile_delivery",
         "reconcile_billing", "morning_summary", "weekly_partner_review", "publisher_scorecard",
-        "run_alerts", "refresh_impact",
+        "run_alerts", "refresh_impact", "ss_floor_audit", "floor_breakeven", "floor_landscape",
+        "floor_simulate", "floor_test_review",
     },
     "troubleshoot": {
         "list_accounts", "inventory_tree", "targeting_lookup", "find_campaign", "run_report",
         "revenue_summary", "change_history", "diagnose_revenue_drop", "revenue_bridge",
         "detect_anomalies", "ss_get_demand_tag", "ss_report", "ss_supply_demand_map",
         "ss_demand_scorecard", "ss_pod_performance", "ss_vast_errors", "reconcile_delivery",
-        "morning_summary", "run_alerts",
+        "morning_summary", "run_alerts", "ss_delivery_doctor", "ss_qa_tags", "ss_floor_audit",
     },
 }  # fmt: skip
 
