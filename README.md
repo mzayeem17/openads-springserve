@@ -48,13 +48,10 @@ Reordering a waterfall and pausing a tag are guarded writes: off by default, sho
 
 ## 60-second quick start (demo mode, no credentials)
 
-Needs [uv](https://docs.astral.sh/uv/).
+It is on [PyPI](https://pypi.org/project/openads-springserve/), so there is nothing to clone. `uvx` comes with [uv](https://docs.astral.sh/uv/) and runs the tool in its own environment. If you prefer pip: `pip install openads-springserve`, then run the same commands without `uvx`.
 
 ```bash
-git clone https://github.com/mzayeem17/openads-springserve.git
-cd openads-springserve
-uv sync
-uv run openads-springserve call ss_demand_scorecard '{"level": "demand_tag"}'
+uvx openads-springserve call ss_demand_scorecard '{"level": "demand_tag"}'
 ```
 
 You get a verdict like:
@@ -68,7 +65,7 @@ The numbers are synthetic: a fictional publisher group with planted problems for
 ### Use it from Claude Code
 
 ```bash
-claude mcp add openads-springserve -- uv run --directory /absolute/path/to/openads-springserve openads-springserve serve
+claude mcp add openads-springserve -- uvx openads-springserve serve
 ```
 
 ### Use it from Claude Desktop
@@ -78,10 +75,7 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 ```json
 {
   "mcpServers": {
-    "openads-springserve": {
-      "command": "uv",
-      "args": ["run", "--directory", "/absolute/path/to/openads-springserve", "openads-springserve", "serve"]
-    }
+    "openads-springserve": { "command": "uvx", "args": ["openads-springserve", "serve"] }
   }
 }
 ```
@@ -113,11 +107,11 @@ Add this to `claude_desktop_config.json` (Settings → Developer → Edit Config
 | `refresh_impact` | yield | Did ad refresh or lazy-load help the page? Page RPM with viewability, impressions per page view and eCPM vs a control or the period before; per-refresh breakdown and a suggested cap (try `demo:refresh_test`, `demo:lazy_load_test`) |
 | `list_accounts`, `inventory_tree`, `targeting_lookup`, `find_campaign` | all | Accounts, supply tags, pods, routers, demand |
 
-Profiles: `all` (default), `adops`, `yield`, `troubleshoot`, for example `uv run openads-springserve serve --profile yield`.
+Profiles: `all` (default), `adops`, `yield`, `troubleshoot`, for example `uvx openads-springserve serve --profile yield`.
 
 ## Live SpringServe account
 
-Copy `.env.example` to `.env` (git-ignored). Create a **read-only** API user in SpringServe, then fill in:
+Create a `.env` file in the folder you run the command from (template: [`.env.example`](.env.example)). Create a **read-only** API user in SpringServe, then fill in:
 
 ```bash
 OPENADS_SPRINGSERVE_MODE=live
@@ -134,7 +128,9 @@ How it handles SpringServe's API:
 - **Large reports** run asynchronously and are paged.
 - **Domain and app-bundle dimensions** only work for Today, Yesterday or the last 7 days. That's a SpringServe rule.
 
-Check your setup with `uv run pytest -m live`.
+In Claude, the server does not start in your folder, so it will not find that `.env`. Point it there: use `uvx --directory /absolute/path/to/folder openads-springserve serve` as the command (in Claude Desktop: `"args": ["--directory", "/absolute/path/to/folder", "openads-springserve", "serve"]`).
+
+From a clone, check your setup with `uv run pytest -m live`.
 
 ## Safety
 
@@ -149,19 +145,19 @@ Check your setup with `uv run pytest -m live`.
 ## Command line
 
 ```bash
-uv run openads-springserve --version
-uv run openads-springserve tools [--profile yield]
-uv run openads-springserve call <tool> '<json args>'
-uv run openads-springserve serve [--profile adops] [--transport stdio|http] [--port 8765]
-uv run openads-springserve demo export ./demo-files      # writes sample_io.csv to try ss_qa_tags with
+uvx openads-springserve --version
+uvx openads-springserve tools [--profile yield]
+uvx openads-springserve call <tool> '<json args>'
+uvx openads-springserve serve [--profile adops] [--transport stdio|http] [--port 8765]
+uvx openads-springserve demo export ./demo-files      # writes sample_io.csv to try ss_qa_tags with
 ```
 
 ### Morning summary and alerts (cron)
 
 ```bash
-uv run openads-springserve morning                 # print yesterday's summary
-uv run openads-springserve alerts                  # check the alert rules; exit code 1 if any fired
-uv run openads-springserve alerts --send --rules alerts.toml   # post new alerts to Slack / email
+uvx openads-springserve morning                 # print yesterday's summary
+uvx openads-springserve alerts                  # check the alert rules; exit code 1 if any fired
+uvx openads-springserve alerts --send --rules alerts.toml   # post new alerts to Slack / email
 ```
 
 Set `OPENADS_SLACK_WEBHOOK_URL` (a Slack incoming webhook) and/or `OPENADS_SMTP_HOST`, `OPENADS_ALERT_EMAIL_FROM` and `OPENADS_ALERT_EMAIL_TO` in `.env`. Alerts already sent for a day are not sent again. Nothing is sent without `--send` (or `send=true` from Claude).
@@ -169,6 +165,8 @@ Set `OPENADS_SLACK_WEBHOOK_URL` (a Slack incoming webhook) and/or `OPENADS_SMTP_
 ## Development
 
 ```bash
+git clone https://github.com/mzayeem17/openads-springserve.git
+cd openads-springserve
 uv sync
 uv run pytest --cov
 uv run ruff check . && uv run ruff format --check .
